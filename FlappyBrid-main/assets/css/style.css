@@ -1,0 +1,129 @@
+@charset "UTF-8";
+/* =========================================================================
+   Flappy Bird · 高清蓝凤版
+   - 使用系统无衬线字体，清晰锐利且完全离线
+   - 画布内部逻辑分辨率固定 360×640，由 JS 按 DPR 放大，保证高清不糊
+   ========================================================================= */
+
+:root {
+  --page-bg: #081521;
+  --frame-outer: #0b1b29;
+  --frame-inner: #2f5773;
+  --hint: #8fb7cf;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, #234a6b 0%, #10283d 46%, #07131e 100%);
+  color: var(--hint);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+}
+
+/* 舞台：保持 9:16 比例，同时适配窄屏与矮屏 */
+.stage {
+  position: relative;
+  width: min(92vw, 400px, calc(88svh * 360 / 640));
+  aspect-ratio: 360 / 640;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #7fd8ff;
+  box-shadow:
+    0 0 0 4px var(--frame-outer),
+    0 0 0 8px var(--frame-inner),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  /* 高清卡通风格：使用浏览器默认平滑采样 */
+  image-rendering: auto;
+  outline: none;
+}
+
+/* 右下角水印：不影响点击，也不遮挡技能按钮与分数 */
+.watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  color: var(--hint);
+  text-shadow: 0 2px 0 #06111a;
+  animation: hint-blink 2.4s steps(2, end) infinite;
+}
+
+@keyframes hint-blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-height: 700px) {
+  .game-shell {
+    gap: 10px;
+    padding: 6px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}
