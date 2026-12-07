@@ -1,54 +1,46 @@
 <div align="center">
 
-![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/DSDmark/FlappyBrid)
-![GitHub](https://img.shields.io/github/license/DSDmark/FlappyBrid)
-![GitHub language count](https://img.shields.io/github/languages/count/DSDmark/FlappyBrid)
-![GitHub last commit](https://img.shields.io/github/last-commit/DSDmark/FlappyBrid)
-[![Deploy static content to Pages](https://github.com/DSDmark/FlappyBrid/actions/workflows/static.yml/badge.svg)](https://github.com/DSDmark/FlappyBrid/actions/workflows/static.yml)
+# Flappyball（软球）
 
-# AS੯ames Collection
-
-<div>
-
----
-
-<div align="center">
-
-<div align="left">
-
-## Purpose
-
-> This game lets you know how logical works in the game.
-
----
-
-### How to play
-
-1. Click on green **Clone or download** button and choose Download ZIP.
-2. Find the downloaded zipped file on your pc and extract it.
-3. Go to **Web-Info** folder. Inside you will find a file named **index.html**.
-4. Double click on **index.html** file and your browser will open (or maybe just a new tab) and the game will start.
-5. If for whatever reason your browser does not open, right click on **index.html** file go down to **Open with**
-   and choose your web browser. This will open the browser and launch the game.
-
-Once you are done playing you can close the tab in your browser to quit the game.
-
----
-
-## Try out Demo:-
-
-<a href="https://dsdmark.github.io/FlappyBrid/" alt="Flappy Brid Demo">Flappy Brid Demo</a>
+一颗觉醒的冰球躲开冰管、闯关得分的小游戏。
 
 </div>
 
-### Flappy Brid
+---
 
-![Flappy Brid preview](assets/images/preview.gif "AS੯ames Collection")
+## 玩法
 
-</div>
-
-> If you have any issues with the game feel free to let me know!
-
-> If you are more interested, check out the collection of [ **AS੯ames**](https://github.com/DSDmark/ASGames "AS੯ames Collection").
+- **点击屏幕 / 按空格键**：冰球向上跃起
+- **按 S 键**（或点右下角技能按钮）：释放技能
+- 每得 **2 分**充满一次技能，充满后才能释放
+- 撞到冰管或落到冰面，游戏结束
 
 ---
+
+## 本地运行
+
+1. 下载或克隆本项目到本地。
+2. 直接双击根目录下的 `index.html`，浏览器会打开并开始游戏。
+3. 如果浏览器没有自动打开，右键 `index.html` → **打开方式** → 选择浏览器。
+
+全部资源都在本地：画面由 Canvas 程序化绘制，音效与背景音乐为本地文件，不需要联网，也没有后端依赖。
+
+---
+
+## 目录结构
+
+```
+index.html                  游戏入口
+assets/css/style.css        页面样式
+assets/javascript/index.js  游戏逻辑与画面绘制
+assets/audio/Main_sounds/   动作音效（开始、扇动、得分、撞击、死亡）
+music/                      背景音乐
+```
+
+---
+
+## 署名与许可
+
+本项目基于 **DSDmark** 的 [FlappyBrid](https://github.com/DSDmark/FlappyBrid) 二次修改。
+
+开源许可、行为准则与贡献指南见 [LICENSE](LICENSE)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、[CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)。
